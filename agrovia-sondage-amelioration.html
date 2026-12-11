@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17452a">
+<title>AGROVIA — Sondage & amélioration</title>
+<style>
+:root{--bg:#f3f6ef;--card:#fff;--ink:#1b2a1f;--muted:#68756b;--line:#dfe6dc;--green:#1f5a34;--green2:#17452a;--gold:#f0a81c;--red:#b83b32;--shadow:0 12px 35px rgba(24,55,31,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#17452a,#287044);color:white;padding:28px 18px 34px}
+.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:14px;letter-spacing:.18em;font-weight:900}.tag{font-size:12px;border:1px solid #ffffff55;border-radius:99px;padding:7px 12px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:28px 0 10px;max-width:720px}header p{color:#e3efe5;max-width:650px;margin:0}
+main{max-width:980px;margin:26px auto;padding:0 16px 50px}.intro{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;margin-bottom:18px}.panel,.question,.result-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.intro h2,.section-title{margin:0 0 8px;font-size:20px}.intro p{margin:0;color:var(--muted)}.privacy{background:#edf5ec;border-radius:14px;padding:16px;color:#31553a;font-size:14px}
+.progress-wrap{margin:20px 0 14px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:7px}.progress{height:8px;background:#e3e9e1;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+form{display:grid;gap:14px}.question{box-shadow:none}.qtop{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.num{flex:none;width:30px;height:30px;border-radius:10px;background:#e9f2e8;color:var(--green);font-weight:800;display:grid;place-items:center}.question h3{font-size:17px;margin:2px 0 3px}.hint{color:var(--muted);font-size:13px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;min-height:46px}.option:hover{border-color:#8bad91;background:#f8fbf7}.option input{accent-color:var(--green);width:17px;height:17px}.option:has(input:checked){border-color:var(--green);background:#edf5ed}
+select,textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:white;color:var(--ink)}textarea{min-height:100px;resize:vertical}select:focus,textarea:focus,input:focus{outline:2px solid #a9c8ad;outline-offset:1px}
+.scale{display:flex;gap:9px;flex-wrap:wrap}.scale label{flex:1;min-width:48px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:11px 5px;cursor:pointer}.scale input{accent-color:var(--green)}.scale label:has(input:checked){background:#edf5ed;border-color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}button{border:0;border-radius:12px;padding:13px 18px;font:700 15px system-ui;cursor:pointer}.primary{background:var(--green);color:white}.primary:hover{background:var(--green2)}.secondary{background:#e8eee6;color:var(--green2)}button:disabled{opacity:.5;cursor:not-allowed}
+#results{display:none;margin-top:24px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f5f8f3;border-radius:14px;padding:16px}.metric strong{font-size:28px;display:block;color:var(--green)}.metric span{font-size:13px;color:var(--muted)}.result-card{box-shadow:none;margin-top:12px}.result-card h3{margin:0 0 10px}.barrow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 34px;gap:10px;align-items:center;margin:10px 0;font-size:14px}.bar{height:9px;border-radius:20px;background:#e8eee6;overflow:hidden}.bar i{display:block;height:100%;background:#39834e;border-radius:20px}.diagnosis{border-left:4px solid var(--gold);padding:12px 15px;background:#fff9e9;border-radius:0 12px 12px 0;margin:10px 0}.muted{color:var(--muted)}.empty{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:700px){.intro{grid-template-columns:1fr}.options{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.barrow{grid-template-columns:1fr 1.5fr 28px}.head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head"><div class="brand">AGROVIA</div><div class="tag">SONDAGE CLIENTS & COMMUNAUTÉ</div></div>
+ <h1>Votre avis fait grandir AGROVIA.</h1>
+ <p>10 questions pour comprendre comment vous nous avez connus, mesurer votre expérience et identifier les améliorations prioritaires.</p>
+</header>
+<main>
+ <section class="intro">
+  <div class="panel"><h2>Participez à l'amélioration</h2><p>Le questionnaire prend environ 3 minutes. Répondez librement : vos remarques, plaintes et recommandations nous aident à rendre le service plus utile, simple et performant.</p></div>
+  <div class="privacy"><strong>Confidentialité</strong><br>Ne saisissez pas de données personnelles sensibles. Les réponses sont enregistrées dans ce navigateur uniquement. Pour réunir les réponses de plusieurs personnes, exportez le fichier CSV depuis le tableau de résultats.</div>
+ </section>
+ <div class="progress-wrap"><div class="progress-label"><span>Progression du questionnaire</span><span id="progressText">0 / 10</span></div><div class="progress"><span id="progressBar"></span></div></div>
+ <form id="survey">
+  <section class="question">
+   <div class="qtop"><span class="num">1</span><div><h3>Comment avez-vous découvert AGROVIA ?</h3><div class="hint">Choisissez la source qui vous a fait connaître l'entreprise.</div></div></div>
+   <div class="options">
+    <label class="option"><input type="radio" name="discovery" value="Facebook / réseaux sociaux" required> Facebook / réseaux sociaux</label>
+    <label class="option"><input type="radio" name="discovery" value="Bouche-à-oreille"> Bouche-à-oreille</label>
+    <label class="option"><input type="radio" name="discovery" value="Recherche Internet"> Recherche Internet</label>
+    <label class="option"><input type="radio" name="discovery" value="Publicité / affiche"> Publicité / affiche</label>
+    <label class="option"><input type="radio" name="discovery" value="École / partenaire"> École / partenaire</label>
+    <label class="option"><input type="radio" name="discovery" value="Autre"> Autre</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">2</span><div><h3>Quelle a été votre première impression d'AGROVIA ?</h3></div></div>
+   <div class="options">
+    <label class="option"><input type="radio" name="impression" value="Très positive" required> Très positive</label>
+    <label class="option"><input type="radio" name="impression" value="Plutôt positive"> Plutôt positive</label>
+    <label class="option"><input type="radio" name="impression" value="Neutre"> Neutre</label>
+    <label class="option"><input type="radio" name="impression" value="Plutôt négative"> Plutôt négative</label>
+    <label class="option"><input type="radio" name="impression" value="Très négative"> Très négative</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">3</span><div><h3>À quelle fréquence utilisez-vous ou consultez-vous AGROVIA ?</h3></div></div>
+   <div class="options">
+    <label class="option"><input type="radio" name="frequency" value="Tous les jours" required> Tous les jours</label>
+    <label class="option"><input type="radio" name="frequency" value="Chaque semaine"> Chaque semaine</label>
+    <label class="option"><input type="radio" name="frequency" value="Chaque mois"> Chaque mois</label>
+    <label class="option"><input type="radio" name="frequency" value="Rarement"> Rarement</label>
+    <label class="option"><input type="radio" name="frequency" value="C'est ma première visite"> C'est ma première visite</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">4</span><div><h3>Quel aspect d'AGROVIA vous intéresse le plus ?</h3></div></div>
+   <div class="options">
+    <label class="option"><input type="radio" name="interest" value="Produits et catalogue" required> Produits et catalogue</label>
+    <label class="option"><input type="radio" name="interest" value="Recettes et conseils"> Recettes et conseils</label>
+    <label class="option"><input type="radio" name="interest" value="Communauté / forum"> Communauté / forum</label>
+    <label class="option"><input type="radio" name="interest" value="Promotions et récompenses"> Promotions et récompenses</label>
+    <label class="option"><input type="radio" name="interest" value="Informations sur l'entreprise"> Informations sur l'entreprise</label>
+    <label class="option"><input type="radio" name="interest" value="Autre"> Autre</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">5</span><div><h3>Quel est votre niveau de satisfaction global ?</h3><div class="hint">1 = Pas du tout satisfait · 5 = Très satisfait</div></div></div>
+   <div class="scale">
+    <label><input type="radio" name="satisfaction" value="1" required> 1</label><label><input type="radio" name="satisfaction" value="2"> 2</label><label><input type="radio" name="satisfaction" value="3"> 3</label><label><input type="radio" name="satisfaction" value="4"> 4</label><label><input type="radio" name="satisfaction" value="5"> 5</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">6</span><div><h3>Le site ou le service vous paraît-il facile à utiliser ?</h3></div></div>
+   <div class="options">
+    <label class="option"><input type="radio" name="ease" value="Très facile" required> Très facile</label>
+    <label class="option"><input type="radio" name="ease" value="Assez facile"> Assez facile</label>
+    <label class="option"><input type="radio" name="ease" value="Moyennement facile"> Moyennement facile</label>
+    <label class="option"><input type="radio" name="ease" value="Difficile"> Difficile</label>
+    <label class="option"><input type="radio" name="ease" value="Très difficile"> Très difficile</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">7</span><div><h3>Comment évaluez-vous le rapport qualité-prix et la qualité des services ?</h3></div></div>
+   <div class="options">
+    <label class="option"><input type="radio" name="value" value="Excellent" required> Excellent</label>
+    <label class="option"><input type="radio" name="value" value="Bon"> Bon</label>
+    <label class="option"><input type="radio" name="value" value="Moyen"> Moyen</label>
+    <label class="option"><input type="radio" name="value" value="Insuffisant"> Insuffisant</label>
+    <label class="option"><input type="radio" name="value" value="Je ne peux pas encore évaluer"> Je ne peux pas encore évaluer</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">8</span><div><h3>Quelle amélioration devrait être prioritaire pour AGROVIA ?</h3></div></div>
+   <div class="options">
+    <label class="option"><input type="radio" name="priority" value="Plus de produits / recettes" required> Plus de produits / recettes</label>
+    <label class="option"><input type="radio" name="priority" value="Navigation et rapidité"> Navigation et rapidité</label>
+    <label class="option"><input type="radio" name="priority" value="Prix et promotions"> Prix et promotions</label>
+    <label class="option"><input type="radio" name="priority" value="Service client et assistance"> Service client et assistance</label>
+    <label class="option"><input type="radio" name="priority" value="Livraison / disponibilité"> Livraison / disponibilité</label>
+    <label class="option"><input type="radio" name="priority" value="Communication et visibilité"> Communication et visibilité</label>
+   </div>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">9</span><div><h3>Avez-vous une plainte ou un problème à signaler ?</h3><div class="hint">Décrivez le problème et, si possible, ce qui s'est passé. Vous pouvez écrire « Aucune ».</div></div></div>
+   <textarea name="complaint" maxlength="1200" placeholder="Votre plainte ou problème (facultatif)…"></textarea>
+  </section>
+  <section class="question">
+   <div class="qtop"><span class="num">10</span><div><h3>Quelle est votre recommandation pour rendre AGROVIA plus performante ?</h3><div class="hint">Une idée, une fonctionnalité ou un changement que vous aimeriez voir.</div></div></div>
+   <textarea name="recommendation" maxlength="1200" placeholder="Votre recommandation (facultatif)…"></textarea>
+  </section>
+  <div class="actions"><button class="primary" type="submit">Envoyer mes réponses</button><button class="secondary" type="reset">Effacer mes réponses</button></div>
+ </form>
+ <section id="results">
+  <div class="result-head"><div><h2 class="section-title">Résultats et diagnostic AGROVIA</h2><div class="muted" id="resultSub">Analyse des réponses enregistrées sur cet appareil.</div></div><div class="actions"><button class="secondary" id="exportBtn" type="button">Exporter les réponses (CSV)</button><button class="secondary" id="clearBtn" type="button">Effacer les données locales</button></div></div>
+  <div class="grid">
+   <div class="metric"><strong id="total">0</strong><span>Réponses enregistrées</span></div>
+   <div class="metric"><strong id="average">—</strong><span>Satisfaction moyenne / 5</span></div>
+   <div class="metric"><strong id="positive">—</strong><span>Avis positifs (4 ou 5 / 5)</span></div>
+  </div>
+  <div class="result-card"><h3>Diagnostic automatique</h3><div id="diagnosis"></div></div>
+  <div class="result-card"><h3>Comment les répondants ont découvert AGROVIA</h3><div id="discoveryStats"></div></div>
+  <div class="result-card"><h3>Priorités d'amélioration</h3><div id="priorityStats"></div></div>
+  <div class="result-card"><h3>Remarques, plaintes et recommandations</h3><div id="feedbackList"></div></div>
+ </section>
+</main>
+<footer>AGROVIA · Sondage d'amélioration continue · Merci pour votre contribution.</footer>
+<script>
+const form=document.getElementById('survey');
+const KEY='agrovia_survey_responses_v1';
+const fields=['discovery','impression','frequency','interest','satisfaction','ease','value','priority','complaint','recommendation'];
+const labels={discovery:'Découverte',impression:'Première impression',frequency:'Fréquence',interest:'Intérêt principal',satisfaction:'Satisfaction',ease:'Facilité',value:'Qualité-prix',priority:'Priorité',complaint:'Plainte',recommendation:'Recommandation'};
+function getRows(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function setRows(rows){localStorage.setItem(KEY,JSON.stringify(rows))}
+function selected(name){const el=form.querySelector(`[name="${name}"]:checked`);return el?el.value:''}
+function updateProgress(){let n=fields.slice(0,8).filter(f=>selected(f)).length+fields.slice(8).filter(f=>form.elements[f].value.trim()).length;document.getElementById('progressText').textContent=n+' / 10';document.getElementById('progressBar').style.width=(n*10)+'%'}
+form.addEventListener('change',updateProgress);form.addEventListener('input',updateProgress);
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const row={date:new Date().toISOString()};fields.forEach(f=>row[f]=f==='complaint'||f==='recommendation'?form.elements[f].value.trim():selected(f));const rows=getRows();rows.push(row);setRows(rows);form.reset();updateProgress();render();document.getElementById('results').scrollIntoView({behavior:'smooth'});});
+function counts(rows,key){const out={};rows.forEach(r=>{const v=r[key]||'Non renseigné';out[v]=(out[v]||0)+1});return Object.entries(out).sort((a,b)=>b[1]-a[1])}
+function bars(target,items,total){const el=document.getElementById(target);if(!items.length){el.innerHTML='<div class="empty">Aucune réponse pour le moment.</div>';return}el.innerHTML=items.map(([name,n])=>`<div class="barrow"><span>${esc(name)}</span><div class="bar"><i style="width:${total?Math.round(n/total*100):0}%"></i></div><strong>${n}</strong></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const rows=getRows();document.getElementById('results').style.display='block';document.getElementById('total').textContent=rows.length;const scores=rows.map(r=>Number(r.satisfaction)).filter(n=>n>=1&&n<=5);const avg=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;document.getElementById('average').textContent=avg===null?'—':avg.toFixed(1);const pos=scores.length?scores.filter(n=>n>=4).length/scores.length*100:null;document.getElementById('positive').textContent=pos===null?'—':Math.round(pos)+'%';document.getElementById('resultSub').textContent=rows.length+' réponse(s) enregistrée(s) sur cet appareil.';
+const diag=document.getElementById('diagnosis');if(!rows.length){diag.innerHTML='<div class="empty">Le diagnostic apparaîtra après la première réponse.</div>'}else{let notes=[];if(avg!==null){if(avg>=4)notes.push('La satisfaction est élevée : consolidez les points forts et fidélisez les utilisateurs.');else if(avg>=3)notes.push('La satisfaction est moyenne : examinez les irritants et améliorez progressivement le parcours.');else notes.push('La satisfaction est faible : traitez rapidement les problèmes remontés et vérifiez la qualité du service.')}const ease=counts(rows,'ease')[0];if(ease&&['Difficile','Très difficile'].includes(ease[0]))notes.push('L’utilisation semble compliquée pour une partie des répondants : simplifiez la navigation et les explications.');const top=counts(rows,'priority')[0];if(top)notes.push('Priorité la plus citée : « '+top[0]+' ». À considérer en premier dans le plan d’action.');const complaints=rows.filter(r=>r.complaint&&r.complaint.toLowerCase()!=='aucune').length;notes.push(complaints+' réponse(s) contiennent une plainte ou un problème à examiner.');diag.innerHTML=notes.map(n=>'<div class="diagnosis">'+esc(n)+'</div>').join('')+'<p class="muted">Ce diagnostic est une lecture automatique des réponses disponibles, pas un audit complet. Il devient plus représentatif avec davantage de participants.</p>'}
+bars('discoveryStats',counts(rows,'discovery'),rows.length);bars('priorityStats',counts(rows,'priority'),rows.length);
+const fb=document.getElementById('feedbackList');const entries=[];rows.forEach((r,i)=>{if(r.complaint&&r.complaint.toLowerCase()!=='aucune')entries.push({type:'Plainte',text:r.complaint,n:i+1});if(r.recommendation)entries.push({type:'Recommandation',text:r.recommendation,n:i+1})});fb.innerHTML=entries.length?entries.map(x=>`<div class="diagnosis"><strong>${x.type} · Réponse ${x.n}</strong><br>${esc(x.text)}</div>`).join(''):'<div class="empty">Aucune plainte ni recommandation écrite pour le moment.</div>'}
+document.getElementById('exportBtn').addEventListener('click',()=>{const rows=getRows();if(!rows.length){alert('Aucune réponse à exporter.');return}const cols=['date',...fields];const csv=[cols.map(csvCell).join(';'),...rows.map(r=>cols.map(c=>csvCell(r[c]||'')).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='agrovia-resultats-sondage.csv';a.click();URL.revokeObjectURL(url)});
+function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"'}
+document.getElementById('clearBtn').addEventListener('click',()=>{if(confirm('Effacer toutes les réponses enregistrées dans ce navigateur ? Cette action est irréversible.')){localStorage.removeItem(KEY);render()}});
+render();
+</script>
+</body>
+</html>
